@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    // File Layout
+    "rootDir": "./src",         
+    "outDir": "./dist",         
+
+    // Environment Settings
+    "module": "CommonJS",       
+    "target": "ES2020",         
+    "moduleResolution": "node",
+    "esModuleInterop": true,    
+    "allowSyntheticDefaultImports": true,
+
+    // Types
+    "types": ["node"],          
+    "lib": ["esnext"],
+    "typeRoots": ["./src/types", "./node_modules/@types"],
+
+    // Other Outputs
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Recommended Options
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+
+    // For React frontend later
+    "jsx": "react-jsx"
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}

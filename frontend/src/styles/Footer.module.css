@@ -1,0 +1,32 @@
+.footer {
+  margin-top: 40px;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(90deg, #4a90e2, #357ABD); /* light → deep blue */
+  color: #fff;
+  font-size: 15px;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+}
+
+.footer p {
+  margin: 0;
+  opacity: 0.9;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.footer p:hover {
+  opacity: 1;
+  color: #ffd700; /* golden hover */
+}
+
+/* Optional social or link styling inside footer */
+.footer a {
+  color: #ffd700;
+  text-decoration: none;
+  margin: 0 8px;
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: #fff;
+}

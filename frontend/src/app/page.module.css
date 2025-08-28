@@ -1,0 +1,96 @@
+/* 🔹 Page Layout */
+.home-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* 🔹 Heading + Subheading */
+.home-header {
+  margin-bottom: 30px;
+}
+
+.home-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.home-subtitle {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #555;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* 🔹 Category Filter (Centered under heading) */
+.category-filter {
+  margin: 20px auto 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.category-filter label {
+  font-weight: 500;
+  color: #333;
+}
+
+.category-filter select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+
+.category-filter select:hover {
+  background: #f9f9f9;
+}
+
+/* 🔹 Posts Grid */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.no-posts {
+  font-size: 1rem;
+  color: #777;
+}
+
+/* 🔹 Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.pagination-btn {
+  padding: 8px 14px;
+  background: #0070f3;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.pagination-btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.pagination-info {
+  font-size: 1rem;
+  color: #333;
+}
