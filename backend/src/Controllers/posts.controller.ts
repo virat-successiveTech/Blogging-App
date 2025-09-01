@@ -9,6 +9,9 @@ import { asyncHandler } from "../Services/asyncHandler";
 import { ok, fail } from "../Services/api";
 import { slugify } from "../Services/slug";
 
+// ✅ Import PubSub
+import { pubsub, POST_ADDED } from "../graphql/pubsub";
+
 const createSchema = z.object({
   body: z.object({
     title: z.string().min(3),
@@ -24,7 +27,7 @@ export const createPost = asyncHandler(async (req: Request, res: Response) => {
   const { title, content, tags = [], image, published = true, category } =
     createSchema.parse({ body: req.body }).body;
 
-  const slug = slugify(`${title}-${Date.now()}`);
+  const slug = slugify(`${title}-${Date.now()}`).toLowerCase();
   const post = await Post.create({
     author: (req as any).user.sub,
     title,
@@ -36,13 +39,15 @@ export const createPost = asyncHandler(async (req: Request, res: Response) => {
     published,
   });
 
+  // ✅ Publish GraphQL Subscription Event
+  await pubsub.publish(POST_ADDED, { postAdded: post });
   res.status(201).json(ok(post));
 });
 
 export const getPostBySlug = asyncHandler(async (req: Request, res: Response) => {
   const post = await Post.findOne({ slug: req.params.slug }).populate(
     "author",
-    "name avatarUrl"
+    "name avatarUrl role"
   );
 
   if (!post) return res.status(404).json(fail("Post not found"));
@@ -61,20 +66,16 @@ export const listPosts = asyncHandler(async (req: Request, res: Response) => {
   if (req.query.published !== undefined)
     q.published = req.query.published === "true";
 
-  // ✅ Search by title
   if (req.query.title) {
-    q.title = { $regex: req.query.title as string, $options: "i" }; // case-insensitive
+    q.title = { $regex: req.query.title as string, $options: "i" };
   }
-  
 
   const [items, total] = await Promise.all([
     Post.find(q)
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
-      .select(
-        "title slug content image category tags published createdAt updatedAt"
-      ),
+      .select("title slug content image category tags published createdAt updatedAt"),
     Post.countDocuments(q),
   ]);
 
@@ -85,31 +86,38 @@ const updateSchema = z.object({
   body: z.object({
     title: z.string().min(3).optional(),
     content: z.string().min(1).optional(),
-    tags: z.array(z.string()).optional(),
     image: z.string().url().optional(),
-    published: z.boolean().optional(),
   }),
 });
 
 export const updatePost = asyncHandler(async (req: Request, res: Response) => {
   const data = updateSchema.parse({ body: req.body }).body;
-  const post = await Post.findById(req.params.postId);
+
+  // 🟢 Use slug
+  const post = await Post.findOne({ slug: req.params.slug });
 
   if (!post) return res.status(404).json(fail("Post not found"));
 
-  const isOwner = post.author.toString() === (req as any).user.sub;
+  // 🔒 Only admin can update
   const isAdmin = (req as any).user.role === "admin";
+  if (!isAdmin) return res.status(403).json(fail("Only admins can update posts"));
 
-  if (!isOwner && !isAdmin) return res.status(403).json(fail("Forbidden"));
+  // 🔹 Regenerate slug if title is updated
+  if (data.title) {
+    post.slug = slugify(`${data.title}-${Date.now()}`).toLowerCase();
+  }
 
-  if (data.title) post.slug = slugify(`${data.title}-${Date.now()}`);
   Object.assign(post, data);
-
   await post.save();
+
+  // ✅ Notify subscribers
+  await pubsub.publish(POST_ADDED, { postAdded: post });
+
   res.json(ok(post));
 });
 
 export const deletePost = asyncHandler(async (req: Request, res: Response) => {
+  // 🔹 Delete by _id, not slug
   const post = await Post.findById(req.params.postId);
   if (!post) return res.status(404).json(fail("Post not found"));
 
@@ -124,3 +132,4 @@ export const deletePost = asyncHandler(async (req: Request, res: Response) => {
 
   res.json(ok({}));
 });
+

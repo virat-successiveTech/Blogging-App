@@ -32,6 +32,12 @@ export default function Footer() {
         >
           Terms of Service
         </a>
+        |{" "}
+        <a
+          href="#about-container" style={{ color: "#ffd700", textDecoration: "none", margin: "0 5px" }}
+        >
+          About Us
+        </a>
       </p>
     </footer>
   );

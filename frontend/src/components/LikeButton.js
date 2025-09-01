@@ -8,27 +8,51 @@ export default function LikeButton({ postId }) {
   const [liked, setLiked] = useState(false);
   const { user } = useContext(AuthContext);
 
+  // 🔹 Load current like status + count
   useEffect(() => {
-    // Ideally backend should return if user liked it, but here keeping simple
-    axios.get(`/posts/${postId}`).then(res => {
-      setLikes(res.data.data.likes?.length || 0);
-    });
-  }, [postId]);
+    if (!postId || !user) return;
 
+    axios
+      .get(`/likes/${postId}/status`, { withCredentials: true })
+      .then((res) => {
+        setLiked(res.data.liked);
+        setLikes(res.data.totalLikes);
+      })
+      .catch((err) => {
+        console.error("Failed to fetch like status:", err);
+      });
+  }, [postId, user]);
+
+  // 🔹 Toggle like
   const toggleLike = async () => {
     if (!user) return alert("Login first!");
-    const res = await axios.post(`/likes/${postId}/toggle`);
-    setLiked(res.data.data.liked);
-    setLikes(res.data.data.totalLikes);
+
+    try {
+      const res = await axios.post(`/likes/${postId}`, {}, { withCredentials: true });
+      setLiked(res.data.liked);
+      setLikes(res.data.totalLikes);
+    } catch (err) {
+      console.error("Failed to toggle like", err);
+      alert("Failed to toggle like");
+    }
   };
 
   return (
-    <button onClick={toggleLike} style={styles.btn}>
-      {liked ? "❤️" : "🤍"} {likes}
-    </button>
+    <>
+      <button onClick={toggleLike} style={styles.btn}>
+        {liked ? "❤️" : "🤍"}
+      </button>
+      <span>{likes}</span>
+    </>
   );
 }
 
 const styles = {
-  btn: { border: "none", background: "transparent", cursor: "pointer", fontSize: "18px" }
+  btn: {
+    border: "none",
+    background: "transparent",
+    cursor: "pointer",
+    fontSize: "18px",
+    marginRight: "5px",
+  },
 };

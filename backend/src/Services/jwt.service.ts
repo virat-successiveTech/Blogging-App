@@ -5,11 +5,14 @@ import { randomUUID } from "crypto";
 
 // Access token
 export const signAccessToken = (sub: string, role: "user" | "admin") => {
-  return jwt.sign(
+  const token= jwt.sign(
     { sub, role },
     env.JWT_ACCESS_SECRET as string,
     { expiresIn: env.ACCESS_TOKEN_TTL } as SignOptions
   );
+  console.log(token);
+
+  return token;
 };
 
 // Refresh token

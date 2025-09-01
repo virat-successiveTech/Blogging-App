@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import PostCard from "../components/PostCard";
 import "../styles/home.css";
+import HeroSection from "@/components/HeroSection";
+import About from "./about/page";
 
 export default function HomePage() {
   const [posts, setPosts] = useState([]);
@@ -39,13 +41,46 @@ export default function HomePage() {
     fetchPosts(page, category);
   }, [page, category]);
 
-  if (loading) return <p className="loading">Loading...</p>;
+  if (loading)
+    return (
+      <p
+        className="loading"
+        style={{
+          textAlign: "center",
+          marginTop: "2rem",
+          fontSize: "1.2rem",
+          color: "#555",
+          opacity: 0,
+          animation: "fadeIn 0.3s forwards", // faster
+        }}
+      >
+        Loading...
+        <style>{`
+          @keyframes fadeIn {
+            to { opacity: 1; }
+          }
+        `}</style>
+      </p>
+    );
 
   return (
-    <div className="home-container">
+    <>
+    <div>
+      <HeroSection/>
+    </div>
+    <div>
+      <About/>
+    </div>
+    <div
+      className="home-container"
+      style={{
+        opacity: 0,
+        animation: "fadeIn 0.5s ease-in-out forwards", // faster fade
+      }}
+    >
       {/* ✅ Heading and Subheading */}
-      <header className="home-header">
-        <h1 className="home-title">Welcome to Blog App</h1>
+      <header className="home-header" id="home-header">
+        <h1 className="home-title">All Blogs</h1>
         <p className="home-subtitle">
           Discover amazing stories, insights, and ideas shared by our community.
         </p>
@@ -72,7 +107,17 @@ export default function HomePage() {
 
       <div className="posts-grid">
         {posts.length > 0 ? (
-          posts.map((post) => <PostCard key={post._id} post={post} />)
+          posts.map((post) => (
+            <div
+              key={post._id}
+              style={{
+                opacity: 0,
+                animation: "fadeIn 0.4s ease-in-out forwards", // faster fade per card
+              }}
+            >
+              <PostCard post={post} />
+            </div>
+          ))
         ) : (
           <p className="no-posts">No posts available</p>
         )}
@@ -100,6 +145,15 @@ export default function HomePage() {
           Next ➡
         </button>
       </div>
+
+      {/* inline animation style */}
+      <style>{`
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(5px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
     </div>
+    </>
   );
 }

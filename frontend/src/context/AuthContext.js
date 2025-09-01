@@ -17,8 +17,9 @@ export function AuthProvider({ children }) {
       setUser(JSON.parse(storedUser));
       setLoading(false);
     } else {
-      axios.get("/auth/me")
-        .then(res => {
+      axios
+        .get("/auth/me")
+        .then((res) => {
           setUser(res.data.data);
           localStorage.setItem("user", JSON.stringify(res.data.data));
         })
@@ -35,9 +36,9 @@ export function AuthProvider({ children }) {
     return res.data;
   };
 
-  // ✅ Register
-  const register = async (username, email, password) => {
-    const res = await axios.post("/auth/register", { username, email, password });
+  // ✅ Register (fix: send "name" instead of "username")
+  const register = async (name, email, password) => {
+    const res = await axios.post("/auth/register", { name, email, password });
     setUser(res.data.data.user);
     localStorage.setItem("user", JSON.stringify(res.data.data.user));
     return res.data;
@@ -48,7 +49,7 @@ export function AuthProvider({ children }) {
     await axios.post("/auth/logout");
     setUser(null);
     localStorage.removeItem("user");
-    router.push("/");   // 👈 Redirect to home
+    router.push("/"); // 👈 Redirect to home
   };
 
   return (

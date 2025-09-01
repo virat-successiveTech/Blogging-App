@@ -1,24 +1,34 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import axios from "axios";
 import CommentSection from "../../../components/CommentSection";
 import LikeButton from "../../../components/LikeButton";
+import Link from "next/link";
 import "./post.css"; // ⬅️ import CSS file
 
 export default function PostPage() {
   const { slug } = useParams();
+  const router = useRouter();
   const [post, setPost] = useState(null);
+  const [user, setUser] = useState(null); // 🔹 store logged-in user
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    // 🔹 Load logged-in user from localStorage
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    }
+
     if (!slug) return;
     const fetchPost = async () => {
       try {
-        const res = await axios.get(`http://localhost:4000/api/posts/${slug}`, {
-          withCredentials: true,
-        });
+        const res = await axios.get(
+          `http://localhost:4000/api/posts/${slug}`, // ✅ fetch by slug
+          { withCredentials: true }
+        );
         setPost(res.data.data);
       } catch (err) {
         setError(err.response?.data?.error?.message || "Failed to load post");
@@ -46,12 +56,21 @@ export default function PostPage() {
 
       <article className="post-content">{post.content}</article>
 
-      {/* Like Button */}
+      {/* ✅ Update Button (only for admins) */}
+      {user?.role === "admin" && (
+        <div className="update-section">
+          <Link href={`/update/${post.slug}`} className="update-btn">
+            ✏️ Update Post
+          </Link>
+        </div>
+      )}
+
+      {/* ✅ Like Button (uses post._id internally for likes API) */}
       <div className="like-section">
-        <LikeButton postId={post._id} />
+        <LikeButton postId={post._id} slug={slug} />
       </div>
 
-      {/* Comments */}
+      {/* ✅ Comments (still work with post._id) */}
       <section className="comments-section">
         <h2 className="comments-title">💬 Comments</h2>
         <CommentSection postId={post._id} />

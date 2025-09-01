@@ -1,0 +1,88 @@
+.about-container {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  line-height: 1.7;
+  padding: 0;
+  margin: 0;
+}
+
+/* Hero section with same footer gradient */
+.about-hero {
+  background: linear-gradient(90deg, #4a90e2, #357ABD); /* light → deep blue */
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.about-hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.about-hero p {
+  font-size: 1.2rem;
+  opacity: 0.95;
+}
+
+/* Cards section */
+.about-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 20px;
+  background: #f5faff; /* subtle blue-white tint for contrast */
+}
+
+.about-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  padding: 25px;
+  width: 300px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-top: 4px solid #4a90e2; /* accent line */
+}
+
+.about-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.about-card h2 {
+  margin-bottom: 12px;
+  color: #357ABD; /* matches gradient */
+}
+
+/* Footer styled same as your global footer */
+.about-footer {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(90deg, #4a90e2, #357ABD);
+  color: #fff;
+  font-size: 15px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.about-footer p {
+  margin: 0;
+  opacity: 0.9;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.about-footer p:hover {
+  opacity: 1;
+  color: #ffd700; /* golden hover */
+}
+
+.about-footer a {
+  color: #ffd700;
+  text-decoration: none;
+  margin: 0 8px;
+  transition: color 0.3s ease;
+}
+
+.about-footer a:hover {
+  color: #fff;
+}

@@ -1,18 +1,18 @@
 {
   "compilerOptions": {
     // File Layout
-    "rootDir": "./src",         
-    "outDir": "./dist",         
+    "rootDir": "./src",
+    "outDir": "./dist",
 
     // Environment Settings
-    "module": "CommonJS",       
-    "target": "ES2020",         
-    "moduleResolution": "node",
-    "esModuleInterop": true,    
+    "module": "Node16",                // ✅ updated
+    "target": "ES2021",
+    "moduleResolution": "Node16",      // ✅ matches "module"
+    "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
 
     // Types
-    "types": ["node"],          
+    "types": ["node"],
     "lib": ["esnext"],
     "typeRoots": ["./src/types", "./node_modules/@types"],
 
@@ -34,6 +34,6 @@
     // For React frontend later
     "jsx": "react-jsx"
   },
-  "include": ["src"],
+  "include": ["src", "graphql"],       // ✅ include graphql folder too
   "exclude": ["node_modules", "dist"]
 }

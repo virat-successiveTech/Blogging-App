@@ -8,7 +8,7 @@ const r = Router();
 r.get("/", authOptional, listPosts);
 r.get("/:slug", authOptional, getPostBySlug);
 r.post("/", authRequired, createPost);
-r.patch("/:postId", authRequired, updatePost);
+r.patch("/:slug", authRequired, updatePost);
 r.delete("/:postId", authRequired, deletePost);
 
 

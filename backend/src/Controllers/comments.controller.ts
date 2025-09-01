@@ -26,11 +26,12 @@ export const addComment = asyncHandler(async (req: Request, res: Response) => {
   const post = await Post.findById(req.params.postId);
   if (!post) return res.status(404).json(fail("Post not found"));
 
-  const comment = await Comment.create({
+  let comment = await Comment.create({
     post: post._id,
     author: (req as any).user.sub, // keep `as any` until we extend Request type
     content
   });
+  comment = await comment.populate("author");
 
   await Post.updateOne({ _id: post._id }, { $inc: { commentsCount: 1 } });
   res.status(201).json(ok(comment));
